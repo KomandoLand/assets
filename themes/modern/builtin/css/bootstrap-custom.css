@@ -11,6 +11,15 @@
 	/* background: #06bb0c;
 	color: #FFFFFF !important;
 	text-decoration: none !important; */
+	--bs-btn-bg: var(--primary-color, #4b5320);
+	--bs-btn-border-color: var(--primary-color, #4b5320);
+	--bs-btn-hover-bg: #3d441a;
+	--bs-btn-hover-border-color: #3d441a;
+	--bs-btn-active-bg: #3d441a;
+	--bs-btn-active-border-color: #3d441a;
+	--bs-btn-disabled-bg: var(--primary-color, #4b5320);
+	--bs-btn-disabled-border-color: var(--primary-color, #4b5320);
+	--bs-btn-focus-shadow-rgb: 75, 83, 32;
 }
 .btn-navy {
 	background: #8e96a3;
@@ -52,6 +61,15 @@
     flex-wrap: nowrap;
 }
 /*-- BUTTON */
+
+/* MODAL */
+.modal-title {
+	color: #1a1a1a;
+}
+html[data-bs-theme="dark"] .modal-title {
+	color: var(--bs-body-color);
+}
+/*-- MODAL */
 .form-switch-lg .form-check-input {
 	width: 3em;
 	height: 1.5em;
