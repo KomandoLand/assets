@@ -80,7 +80,7 @@ jQuery(document).ready(function () {
 	
 	$('#bootswatch-theme').change(function() {
 		url = base_url + 'vendors/bootswatch/' + this.value  + '/bootstrap.min.css?r=' + Math.floor(Date.now() /10000);
-		/* console.log(url); */
+		// console.log(url);
 		$('#style-switch-bootswatch').attr('href', url);
 	});
 	

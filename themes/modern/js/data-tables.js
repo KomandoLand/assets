@@ -16,7 +16,7 @@ jQuery(document).ready(function () {
 		
 		const addSettings = 
 		{
-			/* "dom":"Bfrtip", */
+			// "dom":"Bfrtip",
 			"buttons":[
 				{"extend":"copy"
 					,"text":"<i class='far fa-copy'></i> Copy"

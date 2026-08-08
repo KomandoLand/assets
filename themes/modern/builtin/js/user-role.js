@@ -25,7 +25,7 @@ jQuery(document).ready(function () {
 	
 	$('#table-result').delegate('a[data-action="remove-role"]', 'click', function() {
 		$this = $(this);
-		/* Module - User id */
+		// Module - User id
 		id_user = $this.attr('data-id-user');
 		id_role = $this.attr('data-role-id');
 		$.ajax({

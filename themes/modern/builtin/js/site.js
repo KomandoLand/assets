@@ -25,7 +25,7 @@ jQuery(document).ready(function() {
     });
 
     $('#mobile-menu-btn').click(function() {
-        /* console.log($('body').toggleClass('mobile-menu-show')); */
+        // console.log($('body').toggleClass('mobile-menu-show'));
         $('body').toggleClass('mobile-menu-show');
         if ($('body').hasClass('mobile-menu-show')) {
             Cookies.set('jwd_adm_mobile', '1');
