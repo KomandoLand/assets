@@ -38,9 +38,9 @@ function paletteColors(count) {
 }
 
 $(document).ready(function () {
-  // CSRF token handling is centralized in header.php via $.ajaxPrefilter
+  /* CSRF token handling is centralized in header.php via $.ajaxPrefilter */
 
-  // Chart Penjualan Perbulan
+  /* Chart Penjualan Perbulan */
   let randomBackground = paletteColors(12);
 
   dataset_penjualan = [];
@@ -107,8 +107,8 @@ $(document).ready(function () {
       tooltips: {
         callbacks: {
           label: function (tooltipItems, data) {
-            // return data.labels[tooltipItems.index] + ": " + data.datasets[0].data[tooltipItems.index].toLocaleString();
-            // return "Total : " + data.datasets[0].data[tooltipItems.index].toLocaleString();
+            /* return data.labels[tooltipItems.index] + ": " + data.datasets[0].data[tooltipItems.index].toLocaleString(); */
+            /* return "Total : " + data.datasets[0].data[tooltipItems.index].toLocaleString(); */
             return (
               "Total : " +
               data.datasets[0].data[tooltipItems.index]
@@ -132,7 +132,7 @@ $(document).ready(function () {
           ticks: {
             color: chart_font_color,
             callback: function (value, index, values) {
-              // return value.toLocaleString();
+              /* return value.toLocaleString(); */
               return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             },
           },
@@ -144,7 +144,7 @@ $(document).ready(function () {
     },
   };
 
-  // Chart Total Penjualan
+  /* Chart Total Penjualan */
   label_total_penjualan = [];
   colors = paletteColors(3);
 
@@ -190,8 +190,8 @@ $(document).ready(function () {
       tooltips: {
         callbacks: {
           label: function (tooltipItems, data) {
-            // return data.labels[tooltipItems.index] + ": " + data.datasets[0].data[tooltipItems.index].toLocaleString();
-            // return "Total : " + data.datasets[0].data[tooltipItems.index].toLocaleString();
+            /* return data.labels[tooltipItems.index] + ": " + data.datasets[0].data[tooltipItems.index].toLocaleString(); */
+            /* return "Total : " + data.datasets[0].data[tooltipItems.index].toLocaleString(); */
             return (
               "Total : " +
               data.datasets[0].data[tooltipItems.index]
@@ -214,9 +214,9 @@ $(document).ready(function () {
           beginAtZero: false,
           ticks: {
             color: chart_font_color,
-            // stepSize: 500000000,
+            /* stepSize: 500000000, */
             callback: function (value, index, values) {
-              // return value.toLocaleString();
+              /* return value.toLocaleString(); */
               return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             },
           },
@@ -228,7 +228,7 @@ $(document).ready(function () {
     },
   };
 
-  // Chart Item Terjual
+  /* Chart Item Terjual */
   let item_terjual_bg = paletteColors(item_terjual.length);
 
   theme_value = $("html").attr("data-bs-theme");
@@ -247,7 +247,7 @@ $(document).ready(function () {
     },
     options: {
       responsive: false,
-      // maintainAspectRatio: false,
+      /* maintainAspectRatio: false, */
       plugins: {
         legend: {
           display: true,
@@ -310,7 +310,7 @@ $(document).ready(function () {
     data: dataChartKategori,
     options: {
       responsive: false,
-      // maintainAspectRatio: false,
+      /* maintainAspectRatio: false, */
       title: {
         display: false,
         text: "",
@@ -409,7 +409,7 @@ $(document).ready(function () {
     }
   });
 
-  // Penjualan Terbesar - Data Tables Ajax
+  /* Penjualan Terbesar - Data Tables Ajax */
   let dataTablesPenjualanTerbesar = "";
   let column_html = $("#penjualan-terbesar-column").html();
   let column = [];
@@ -463,7 +463,7 @@ $(document).ready(function () {
     settings,
   );
 
-  // Update Chart Penjualan
+  /* Update Chart Penjualan */
   $("#tahun-penjualan-perbulan").change(function () {
     $this = $(this);
     $spinner = $(
@@ -500,7 +500,7 @@ $(document).ready(function () {
     });
   });
 
-  // Update Kontribusi Penjualan
+  /* Update Kontribusi Penjualan */
   $("#tahun-barang-terlaris").change(function () {
     $this = $(this);
     settings.ajax.url =
@@ -521,7 +521,7 @@ $(document).ready(function () {
     );
   });
 
-  // Update Chart Item Terjual
+  /* Update Chart Item Terjual */
   $("#tahun-item-terjual").change(function () {
     $this = $(this);
     $spinner = $(
@@ -566,7 +566,7 @@ $(document).ready(function () {
     });
   });
 
-  // Update Kategori Terjual
+  /* Update Kategori Terjual */
   $("#tahun-kategori-terjual").change(function () {
     $this = $(this);
     $spinner = $(
@@ -614,7 +614,7 @@ $(document).ready(function () {
     });
   });
 
-  // Update Kategori Terjual Detail
+  /* Update Kategori Terjual Detail */
   $("#tahun-kategori-terjual-detail").change(function () {
     $this = $(this);
     $spinner = $(
@@ -654,7 +654,7 @@ $(document).ready(function () {
     });
   });
 
-  // Update Penjualan Terbaru
+  /* Update Penjualan Terbaru */
   $("#tahun-penjualan-terbaru").change(function () {
     $this = $(this);
     $spinner = $(
@@ -717,7 +717,7 @@ $(document).ready(function () {
     });
   });
 
-  // Update Pelanggan Terbesar
+  /* Update Pelanggan Terbesar */
   $("#tahun-pelanggan-terbesar").change(function () {
     $this = $(this);
     $spinner = $(
@@ -777,7 +777,7 @@ $(document).ready(function () {
     };
 
     const addSettings = {
-      // "dom":"Bfrtip",
+      /* "dom":"Bfrtip", */
       buttons: [
         {
           extend: "copy",
@@ -811,14 +811,14 @@ $(document).ready(function () {
       ],
     };
 
-    // Merge settings
-    // settings['lengthChange'] = false;
+    /* Merge settings */
+    /* settings['lengthChange'] = false; */
     settings = {
       ...settings,
       ...addSettings,
     };
 
-    // settings['buttons'] = [ 'copy', 'excel', 'pdf', 'colvis' ];
+    /* settings['buttons'] = [ 'copy', 'excel', 'pdf', 'colvis' ]; */
     dataTablesPenjualanTerbaru = $("#penjualan-terbaru").DataTable(settings);
     dataTablesPenjualanTerbaru
       .buttons()
@@ -837,7 +837,7 @@ $(document).ready(function () {
         .addClass("btn-light");
     }
 
-    // No urut
+    /* No urut */
     dataTablesPenjualanTerbaru
       .on("order.dt search.dt", function () {
         dataTablesPenjualanTerbaru

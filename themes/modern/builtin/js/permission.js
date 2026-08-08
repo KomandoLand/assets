@@ -1,6 +1,6 @@
 jQuery(document).ready(function() {
 
-    var tokenHash=$("input[name=csrf_test_name]").val(); //console.log(tokenHash)
+    var tokenHash=$("input[name=csrf_test_name]").val(); /*console.log(tokenHash)*/
 
     $('select').change(function() {
         $('#form-permission').find('button').click();
@@ -25,7 +25,7 @@ jQuery(document).ready(function() {
         "ajax": {
             "url": url,
             "type": "POST",
-            "data": { 'csrf_test_name':tokenHash } // source: https://stackoverflow.com/a/50541928
+            "data": { 'csrf_test_name':tokenHash } /* source: https://stackoverflow.com/a/50541928 */
         },
         "columns": column
     }

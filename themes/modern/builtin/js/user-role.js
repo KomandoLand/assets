@@ -1,6 +1,6 @@
 jQuery(document).ready(function () {
 
-	var tokenHash=$("input[name=csrf_test_name]").val(); //console.log(tokenHash)
+	var tokenHash=$("input[name=csrf_test_name]").val(); /*console.log(tokenHash)*/
 
 	let dataTables = '';
 	$('body').delegate('#check-all', 'click', function() {
@@ -25,7 +25,7 @@ jQuery(document).ready(function () {
 	
 	$('#table-result').delegate('a[data-action="remove-role"]', 'click', function() {
 		$this = $(this);
-		// Module - User id
+		/* Module - User id */
 		id_user = $this.attr('data-id-user');
 		id_role = $this.attr('data-role-id');
 		$.ajax({
@@ -34,7 +34,7 @@ jQuery(document).ready(function () {
 			data: 'id_user='+ id_user +'&id_role=' + id_role + '&csrf_test_name=' + tokenHash,
 			dataType: 'text',
 			success: function (data) {
-				// console.log(url_delete);
+				/* console.log(url_delete); */
 				data = $.parseJSON(data);
 				if (data.status == 'ok') 
 				{
@@ -66,7 +66,7 @@ jQuery(document).ready(function () {
 			"ajax": {
 				"url": url,
 				"type": "POST",
-				"data": { 'csrf_test_name':tokenHash } // source: https://stackoverflow.com/a/50541928
+				"data": { 'csrf_test_name':tokenHash } /* source: https://stackoverflow.com/a/50541928 */
 				/* "dataSrc": function (json) {
 					console.log(json)
 				} */

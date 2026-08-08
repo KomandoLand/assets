@@ -1,6 +1,6 @@
 $(document).ready(function() {
 
-	var tokenHash=$("input[name=csrf_test_name]").val(); //console.log(tokenHash)
+	var tokenHash=$("input[name=csrf_test_name]").val(); /*console.log(tokenHash)*/
 	
 	let dataTables = '';
 	$('#table-result').delegate('.switch', 'click', function()
@@ -36,7 +36,7 @@ $(document).ready(function() {
 			"ajax": {
 				"url": url,
 				"type": "POST",
-				"data": { 'csrf_test_name':tokenHash } // source: https://stackoverflow.com/a/50541928
+				"data": { 'csrf_test_name':tokenHash } /* source: https://stackoverflow.com/a/50541928 */
 				/* "dataSrc": function (json) {
 					console.log(json)
 				} */
@@ -73,7 +73,7 @@ $(document).ready(function() {
 						data: 'id=' + id + '&csrf_test_name=' + tokenHash,
 						beforeSend: function (xhr) 
 						{       
-							xhr.setRequestHeader('X-CSRF-Token' , tokenHash); // source: https://stackoverflow.com/a/67184094
+							xhr.setRequestHeader('X-CSRF-Token' , tokenHash); /* source: https://stackoverflow.com/a/67184094 */
 						},
 						dataType: 'json',
 						success: function (data) {
@@ -134,7 +134,7 @@ $(document).ready(function() {
 		}
 	});
 	
-	// MODULE PERMISSION
+	/* MODULE PERMISSION */
 	$('.add-module-permission').click(function(e) {
 		$this = $(this);
 		e.preventDefault();
@@ -187,7 +187,7 @@ $(document).ready(function() {
 							data: $bootbox.find('form').serialize() + '&csrf_test_name=' + tokenHash + '&submit=submit',
 							dataType: 'text',
 							success: function (data) {
-								// console.log(data); return false;
+								/* console.log(data); return false; */
 								data = $.parseJSON(data);
 								
 								if (data.status == 'ok') 
@@ -389,9 +389,9 @@ $(document).ready(function() {
 			
 		});
 	})
-	//-- MODULE PERMISSION
+	/*-- MODULE PERMISSION */
 	
-	// ROLE PERMISSION
+	/* ROLE PERMISSION */
 	$('.add-role-module-permission').click(function(e){
 		$this = $(this);
 		e.preventDefault();
@@ -641,5 +641,5 @@ $(document).ready(function() {
 			
 		});
 	});
-	//-- Role Module Permission
+	/*-- Role Module Permission */
 });

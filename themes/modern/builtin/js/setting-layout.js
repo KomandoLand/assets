@@ -22,7 +22,7 @@ jQuery(document).ready(function () {
 	var $body =$('body');
 	$('.range-slider').on('input', function(){
 		
-		 // Cache this for efficiency
+		 /* Cache this for efficiency */
 		el = $(this);
 		$("body").css('font-size', el.val() + 'px');
 		$output = el.next("output");
@@ -43,7 +43,7 @@ jQuery(document).ready(function () {
 	})
 
 	$('#color-scheme').delegate('a', 'click', function() {
-		// alert();
+		/* alert(); */
 		$this = $(this);
 		if ($this.children('i').length > 0) {
 			return false;
@@ -66,7 +66,7 @@ jQuery(document).ready(function () {
 	
 	$('#sidebar-color').change(function() {
 		url = theme_url + '/css/color-schemes/' + this.value  + '-sidebar.css?r=' + Math.floor(Date.now() /10000);
-		// console.log(url);
+		/* console.log(url); */
 		$('#style-switch-sidebar').attr('href', url);
 		
 		$('#sidebar-color').val(this.value);
@@ -74,13 +74,13 @@ jQuery(document).ready(function () {
 	
 	$('#logo-background-color').change(function() {
 		url = theme_url + '/css/color-schemes/' + this.value  + '-logo-background.css?r=' + Math.floor(Date.now() /10000);
-		// console.log(url);
+		/* console.log(url); */
 		$('#logo-background-color-switch').attr('href', url);
 	});
 	
 	$('#bootswatch-theme').change(function() {
 		url = base_url + 'vendors/bootswatch/' + this.value  + '/bootstrap.min.css?r=' + Math.floor(Date.now() /10000);
-		// console.log(url);
+		/* console.log(url); */
 		$('#style-switch-bootswatch').attr('href', url);
 	});
 	
@@ -106,7 +106,7 @@ jQuery(document).ready(function () {
 			, 'method': 'POST'
 			, 'data': $(this).serialize() + '&submit=submit&ajax=ajax'
 			, 'success' : function(data) {
-				// console.log(data);
+				/* console.log(data); */
 				msg = $.parseJSON(data);
 				title = msg.status == 'ok' ? 'SUKSES !!!' : 'ERROR !!!';
 				icon = msg.status == 'ok' ? 'success' : 'error';

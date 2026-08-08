@@ -1,6 +1,6 @@
 jQuery(document).ready(function () {
 
-	var tokenHash=$("input[name=csrf_test_name]").val(); //console.log(tokenHash)
+	var tokenHash=$("input[name=csrf_test_name]").val(); /*console.log(tokenHash)*/
 
 	let dataTables = '';
 	
@@ -14,7 +14,7 @@ jQuery(document).ready(function () {
 			data: 'id_module='+ id_module +'&id_role=' + id_role + '&csrf_test_name=' + tokenHash,
 			dataType: 'text',
 			success: function (data) {
-				// console.log(url_delete);
+				/* console.log(url_delete); */
 				data = $.parseJSON(data);
 				if (data.status == 'ok') 
 				{
@@ -46,7 +46,7 @@ jQuery(document).ready(function () {
 			"ajax": {
 				"url": url,
 				"type": "POST",
-				"data": { 'csrf_test_name':tokenHash } // source: https://stackoverflow.com/a/50541928
+				"data": { 'csrf_test_name':tokenHash } /* source: https://stackoverflow.com/a/50541928 */
 				/* "dataSrc": function (json) {
 					console.log(json)
 				} */

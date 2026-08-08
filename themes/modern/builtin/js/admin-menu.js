@@ -7,9 +7,9 @@
 
 $(document).ready(function() 
 {
-	var tokenHash=$("input[name=csrf_test_name]").val(); //console.log(tokenHash)
+	var tokenHash=$("input[name=csrf_test_name]").val(); /*console.log(tokenHash)*/
 
-	// Prevent hit enter on form kategori/menu
+	/* Prevent hit enter on form kategori/menu */
 	$('body').delegate('form', 'submit', function(e) {
 		e.preventDefault();
 		return false;
@@ -75,7 +75,7 @@ $(document).ready(function()
 			});
 		},
 		
-		// Drag end
+		/* Drag end */
 		onChange: function(el) {
 			list_data = $('#list-menu').wdiMenuEditor('serialize');
 			data = JSON.stringify(list_data) + '&id_menu_kategori=' + $('.list-group-item-primary').attr('data-id-kategori');
@@ -167,12 +167,12 @@ $(document).ready(function()
 									var id = $form_filled.find('input[name="id"]').val();
 									var use_icon = $form_filled.find('select[name="use_icon"]').val();
 									var icon_class = $form_filled.find('input[name="icon_class"]').val();
-									// edit
+									/* edit */
 									if (id) {
 										$menu = $('#list-menu').find('[data-id="'+id+'"]');
 										$menu.find('.menu-title:eq(0)').text(nama_menu);
 									} 
-									// add
+									/* add */
 									else {
 										$menu_container = $('#list-menu').children();
 										$menu = $menu_container.children(':eq(0)').clone();
@@ -195,7 +195,7 @@ $(document).ready(function()
 									}
 										
 									$bootbox.modal('hide');
-									// bootbox.alert(data.message);
+									/* bootbox.alert(data.message); */
 									$('.menu-kategori-container').find('.list-group-item-primary').click();
 									Swal.fire({
 										title: 'Sukses !!!',
@@ -275,7 +275,7 @@ $(document).ready(function()
 		});
 	});
 	
-	// Kategori
+	/* Kategori */
 	$('.kategori-container').delegate('.kategori-item', 'click', function() 
 	{
 		var $this = $(this);
@@ -371,7 +371,7 @@ $(document).ready(function()
 		var $bootbox = '';
 		var $button_submit = '';	
 		
-		// current_id = $('#list-kategori').find('.list-group-item-primary').attr('data-id-kategori');
+		/* current_id = $('#list-kategori').find('.list-group-item-primary').attr('data-id-kategori'); */
 		$bootbox =  bootbox.dialog({
 			title: type == 'edit' ? 'Edit Kategori' : 'Tambah Kategori',
 			message: '<div class="text-center"><div class="spinner-border text-secondary" role="status"></div>',
@@ -442,7 +442,7 @@ $(document).ready(function()
 		return $bootbox;
 	}
 	
-	//-- Kategori
+	/*-- Kategori */
 	
 	dragKategori = dragula([document.getElementById('list-kategori-container')], {
 		accepts: function (el, target, source, sibling) {

@@ -7,10 +7,10 @@
 
 jQuery(document).ready(function() {
 
-    // source: https://stackoverflow.com/a/67184094
+    /* source: https://stackoverflow.com/a/67184094 */
     var tokenHash=$("input[name=csrf_test_name]").val();
     
-    // console.log(current_url + '/getUserDT');
+    /* console.log(current_url + '/getUserDT'); */
     column = (typeof $('#dataTables-column').html() === 'string') ? $.parseJSON($('#dataTables-column').html()) : {};
     $setting = $('#dataTables-setting');
     var order = "";
@@ -27,7 +27,7 @@ jQuery(document).ready(function() {
         "ajax": {
             "url": url,
             "type": "POST",
-            "data": { 'csrf_test_name':tokenHash } // source: https://stackoverflow.com/a/50541928
+            "data": { 'csrf_test_name':tokenHash } /* source: https://stackoverflow.com/a/50541928 */
         },
         "columns": column,
         "initComplete": function(settings, json) {

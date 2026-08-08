@@ -10,7 +10,7 @@ $(document).ready(function() {
 			data: 'role_id=' + role_id + '&status_id=' + status_id + '&name=' + name + '&change_status=1&ajax=true',
 			dataType: 'text',
 			success: function(data) {
-				// console.log(data);
+				/* console.log(data); */
 				if (data == 'error') {
 					Swal.fire({
 						title: 'Error !!!',

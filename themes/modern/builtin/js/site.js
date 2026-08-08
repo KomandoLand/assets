@@ -25,7 +25,7 @@ jQuery(document).ready(function() {
     });
 
     $('#mobile-menu-btn').click(function() {
-        // console.log($('body').toggleClass('mobile-menu-show'));
+        /* console.log($('body').toggleClass('mobile-menu-show')); */
         $('body').toggleClass('mobile-menu-show');
         if ($('body').hasClass('mobile-menu-show')) {
             Cookies.set('jwd_adm_mobile', '1');
@@ -56,7 +56,7 @@ jQuery(document).ready(function() {
         centerVertical: true
     });
 
-    // DELETE
+    /* DELETE */
     $('table').on('click', '[data-action="delete-data"]', function(e) {
         e.preventDefault();
         var $this = $(this),
@@ -124,14 +124,14 @@ jQuery(document).ready(function() {
         $('html').attr('data-bs-theme', theme_color);
         Cookies.set('jwd_adm_theme', theme_color);
 
-        // Flatpicker
+        /* Flatpicker */
         $style = $('#style-head-flatpickr');
         if ($style.length) {
             href = $style.attr('href');
             $style.attr('href', href.replace(theme_current, theme_color));
         }
 
-        // Tinymce
+        /* Tinymce */
         $iframe = $('.card-body').find('iframe');
         if ($iframe.length) {
             $iframe_content = $iframe.contents();
