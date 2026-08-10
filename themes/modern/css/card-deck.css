@@ -26,6 +26,20 @@
     }
 }
 
+/* Dark mode: warna link global (#373d53) sama dengan background .card dark,
+   jadi label menu ikut hilang. Paksa kontras di tema gelap. */
+html[data-bs-theme="dark"] #cardSearchList > .list-group-item {
+    background-color: transparent;
+}
+
+html[data-bs-theme="dark"] a.card-icon-link {
+    color: #f1f2f4;
+}
+
+html[data-bs-theme="dark"] a.card-icon-link:hover {
+    color: #ffffff;
+}
+
 /* source: https://stackoverflow.com/a/60530620 */
 a.card-icon-link:before {
     content: "";
