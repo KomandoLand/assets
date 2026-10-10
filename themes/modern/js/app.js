@@ -1,83 +1,93 @@
 $(function() {
     /* source: https://gist.github.com/mrgcohen/5062352 */
     window.query_cache = {};
-    $(".no_rm").typeahead(null, {
-        source: function(query,process) {
-            /* if in cache use cached value, if don't wanto use cache remove this if statement */
-            if(query_cache[query]){
-                process(query_cache[query]);
+    var searching;
+    var $cariPrajurit = $("#cari_prajurit");
+
+    $cariPrajurit.typeahead({
+        /* hint:false — input bayangan .tt-hint merusak tata letak kotak cari di header. */
+        hint: false,
+        highlight: true,
+        minLength: 3,
+    }, {
+        source: function(query, syncResults, asyncResults) {
+            /*
+             * Wajib 3 argumen. typeahead.js 0.11.1 menandai source sebagai
+             * "async" hanya bila source.length > 2 (Dataset.update). Dengan
+             * 2 argumen, update() langsung memanggil sync([]) sehingga hasil
+             * AJAX yang datang belakangan dibuang dan dropdown tak pernah tampil.
+             * Jadi hasil AJAX dikirim lewat argumen ke-3 (asyncResults).
+             *
+             * Sebaliknya, hasil yang sudah tersedia saat ini juga (cache /
+             * daftar kosong) WAJIB lewat argumen ke-2 (syncResults). Dataset.update()
+             * memanggil `!syncCalled && sync([])` setelah source() selesai, dan
+             * sync([]) itu menjalankan _overwrite() yang mengosongkan menu —
+             * jadi apa pun yang dikirim ke asyncResults secara sinkron langsung
+             * terhapus lagi (ini sebabnya query yang sudah di-cache tampil kosong).
+             */
+            /* Minimal 3 huruf — samakan dengan placeholder header & guard server. */
+            if (query.length < 3) {
+                syncResults([]);
                 return;
             }
 
-            if( typeof searching != "undefined") {
-                clearTimeout(searching);
-                process([]);
+            /* if in cache use cached value, if don't wanto use cache remove this if statement */
+            if (query_cache[query]) {
+                syncResults(query_cache[query]);
+                return;
             }
+
+            clearTimeout(searching);
 
             searching = setTimeout(function() {
                 $.ajax({
-                    url: base_url + 'masterdata/pasien/typeahead',
+                    url: base_url + 'prajurit/typeahead',
                     dataType: "json",
                     type: "POST",
                     data: {
                         max_rows: 15,
-                        q:query
+                        q: query
                     },
                     success: function(data) {
-                        var return_list = [], i = data.length;
-                        while (i--) {
-                            return_list[i] = {
-                                id: data[i].id_pasien,
-                                value: data[i].nomor_rm + " - " + data[i].nama_pasien,
-                                no_rm: data[i].nomor_rm,
-                                nama: data[i].nama_pasien,
-                            };
+                        var rows = $.isArray(data) ? data : [];
+                        var return_list = [];
+                        for (var i = 0; i < rows.length; i++) {
+                            return_list.push({
+                                id: rows[i].id,
+                                value: rows[i].nrp + " - " + rows[i].nama,
+                                nrp: rows[i].nrp,
+                                nama: rows[i].nama,
+                            });
                         }
-                        return process(return_list);
+                        query_cache[query] = return_list;
+                        asyncResults(return_list);
+                    },
+                    /* Tanpa ini, request gagal membuat dataset menggantung di template pending. */
+                    error: function() {
+                        asyncResults([]);
                     },
                 });
-            }, 200); /* 300 ms */
+            }, 200); /* 200 ms */
         },
-        onselect: function(obj) { console.log(obj)
-            /* $(".no_rms").val(obj.no_rm); */
-            /* window.location.href = base_url + 'masterdata/pasien/cari' + obj.no_rm; // cek di routes.php */
-            /*$('[name="general_search"]').val(obj.nama);*/
+        /* 0.11.1: Dataset membaca (o.display || o.displayKey) dan limit (bukan items). */
+        display: 'value',
+        limit: 15,
+        templates: {
+            pending: '<div class="tt-empty">Mencari prajurit&hellip;</div>',
+            notFound: '<div class="tt-empty">Prajurit tidak ditemukan</div>',
         },
-        items: 15,
     });
 
-    /* custome: https://jsfiddle.net/koala_dev/NmSDV/3/ */
-    $("#cari_dokter").typeahead(null, {
-        source: function(typeahead) {
-            $.ajax({
-                url: base_url + 'masterdata/dokter/typeahead',
-                dataType: "json",
-                type: "POST",
-                data: {
-                    max_rows: 15,
-                    q: $('#cari_dokter').val(),
-                },
-                success: function(data) { console.log('data dokter')
-                    /* var return_list = [], */
-                    /*     i = data.length; */
-                    /* while (i--) { */
-                    /*     return_list[i] = { */
-                    /*         id: data[i].id, */
-                    /*         value: data[i].no_rm + " - " + data[i].nama, */
-                    /*         no_rm: data[i].no_rm, */
-                    /*         nama: data[i].nama, */
-                    /*         tanggal_lahir: data[i].tanggal_lahir, */
-                    /*     }; */
-                    /* } */
-                    /* typeahead.process(return_list); */
-                },
-            });
-        },
-        onselect: function(obj) {
-            $("#kode_dokter").val(obj.no_rm);
-            window.location.href = base_url + 'masterdata/pasien/dokter' + obj.no_rm; /* cek di routes.php */
-        },
-        items: 15,
+    /*
+     * 0.11.1 tidak punya opsi `onselect`; opsi tak dikenal diabaikan tanpa error,
+     * sehingga klik pada saran tidak melakukan apa pun. Pemilihan ditangani lewat
+     * event typeahead:select (klik / Enter) dan typeahead:autocomplete (Tab).
+     */
+    $cariPrajurit.on('typeahead:select typeahead:autocomplete', function(ev, obj) {
+        if (!obj || !obj.nrp) {
+            return;
+        }
+        window.location.href = base_url + 'prajurit/detail/' + encodeURIComponent(obj.nrp);
     });
 });
 
@@ -95,11 +105,11 @@ $(function() {
     (MainApp.prototype.init = function() {
         this.initLoader();
     }),
-    /*init*/
+    /* init */
     ($.MainApp = new MainApp()),
     ($.MainApp.Constructor = MainApp);
 })(window.jQuery),
-/*initializing*/
+/* initializing */
 (function($) {
     "use strict";
     $.MainApp.init();

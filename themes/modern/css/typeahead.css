@@ -1,0 +1,67 @@
+/*
+ * Dropdown typeahead.js 0.11.1 — gaya dasar.
+ *
+ * Kenapa file ini ada: library typeahead.js TIDAK menyertakan CSS-nya sendiri.
+ * Posisi (.tt-menu) memang di-set inline oleh JS (position:absolute; z-index:100),
+ * tetapi tanpa latar/batas/bayangan menu tampil transparan dan sulit dibaca.
+ *
+ * Dipakai oleh kotak cari prajurit di header (#cari_prajurit, lihat app.js).
+ */
+
+.twitter-typeahead {
+	position: relative;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+/* Lebar pasti untuk kotak cari di header: pembungkus .twitter-typeahead dibuat
+   otomatis oleh JS, sehingga tanpa lebar eksplisit input .form-control (width:100%)
+   menyusut ke ukuran bawaan. */
+.nav-header-right .twitter-typeahead {
+	width: 260px;
+}
+
+.tt-hint {
+	color: var(--bs-secondary-color, #6c757d);
+}
+
+.tt-menu {
+	width: 100%;
+	max-height: 320px;
+	overflow-y: auto;
+	margin-top: 4px;
+	padding: 6px 0;
+	text-align: left;
+	background-color: var(--bs-body-bg, #fff);
+	border: 1px solid var(--bs-border-color, rgba(0, 0, 0, 0.175));
+	border-radius: 0.5rem;
+	box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.tt-suggestion {
+	padding: 6px 14px;
+	font-size: 0.875rem;
+	line-height: 1.4;
+	color: var(--bs-body-color, #212529);
+	cursor: pointer;
+}
+
+.tt-suggestion:hover,
+.tt-suggestion.tt-cursor {
+	color: #fff;
+	background-color: var(--bs-primary, #0d6efd);
+}
+
+.tt-suggestion p {
+	margin: 0;
+}
+
+/* Potongan yang cocok dengan kata kunci (opsi highlight:true di app.js). */
+.tt-highlight {
+	font-weight: 700;
+}
+
+.tt-empty {
+	padding: 6px 14px;
+	color: var(--bs-secondary-color, #6c757d);
+}
